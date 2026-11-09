@@ -77,6 +77,8 @@ En una copia nueva del repositorio, instala las dependencias fijadas con `npm.cm
 | `npm.cmd run start` | Ejecutar localmente una compilación creada con build. |
 | `npm.cmd run check:supabase` | Consultar la configuración de Auth con la clave local y comprobar que el registro público está desactivado. |
 | `npm.cmd run test:services` | Probar localmente la comprobación de conexión, sin servicios externos. |
+| `npm.cmd run test:seed` | Probar el cargador con respuestas locales, sin red ni credenciales reales. |
+| `npm.cmd run seed:check` | Comprobación manual de solo lectura antes de cargar la muestra; requiere configuración privada y referencia de proyecto. Ver [guía](docs/DATOS-DE-DEMOSTRACION.md). |
 | `npm.cmd run test:local-http` | Probar páginas y rechazos sin sesión; requiere la compilación ejecutándose en 127.0.0.1:3001. |
 
 Las reglas académicas y los permisos tienen suites SQL locales; Vitest y Playwright como dependencias siguen previstos para ampliar la automatización. Las cuentas, integraciones y condiciones gratuitas se comprobarán en su etapa, sin introducir secretos en los documentos.

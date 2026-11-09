@@ -1,55 +1,94 @@
-// Herramienta de escritura remota: no se ejecuta durante la implementación.
+// Carga y comprobación del operador. Las pruebas inyectan respuestas locales.
+// No ejecutar contra servicios reales durante la implementación.
 import fs from "node:fs";
 import process from "node:process";
 import console from "node:console";
-import { URL } from "node:url";
+import { URL, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { demoPassword } from "./lib/demo-password.mjs";
+import { demoSeedTag, DemoSeedError, planDemoAccounts, checkDemoStructure } from "./lib/demo-seed-ownership.mjs";
 
-const tag = "itsm-synthetic-v1";
-const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const secret = process.env.SUPABASE_SECRET_KEY;
-const password = process.env.DEMO_SEED_PASSWORD;
-const expected = process.env.DEMO_PROJECT_REF;
+const tag = demoSeedTag;
+export async function runDemoSeed({ env = process.env, fetchImpl = globalThis.fetch, checkOnly = false, writeMap = payload => {
+  fs.mkdirSync("work", { recursive: true });
+  fs.writeFileSync("work/seed-map.json", JSON.stringify(payload, null, 2) + "\n", { mode: 0o600 });
+} } = {}) {
+const base = env.NEXT_PUBLIC_SUPABASE_URL;
+const secret = env.SUPABASE_SECRET_KEY;
+const password = env.DEMO_SEED_PASSWORD;
+const expected = env.DEMO_PROJECT_REF;
 
 function uuid(value) {
   const hex = createHash("sha256").update(`${tag}:${value}`).digest("hex");
   return `${hex.slice(0,8)}-${hex.slice(8,12)}-4${hex.slice(13,16)}-a${hex.slice(17,20)}-${hex.slice(20,32)}`;
 }
 async function api(path, body, method = "GET", prefer = "return=representation") {
-  const response = await globalThis.fetch(`${base}${path}`, {
+  const response = await fetchImpl(`${base}${path}`, {
     method, redirect: "error", signal: globalThis.AbortSignal.timeout(20000),
     headers: { apikey: secret, "Content-Type": "application/json", Prefer: prefer },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-  if (!response.ok) throw new Error(`Carga detenida por respuesta HTTP ${response.status}. Conservar los registros existentes y revisar antes de repetir.`);
+  if (!response.ok) throw new DemoSeedError(`Carga detenida por respuesta HTTP ${response.status}. Conservar los registros existentes y revisar antes de repetir.`);
   const text = await response.text(); return text ? JSON.parse(text) : null;
 }
 async function rows(table, values) {
   if (!values.length) return;
   await api(`/rest/v1/${table}?on_conflict=id`, values, "POST", "resolution=ignore-duplicates,return=minimal");
 }
+async function list(table, select = "*", order = "id") {
+  const result = [];
+  for (let page = 0; page < 50; page++) {
+    const batch = await api(`/rest/v1/${table}?select=${select}&order=${order}&limit=100&offset=${result.length}`);
+    if (!Array.isArray(batch)) throw new DemoSeedError("Respuesta de directorio no válida. No se continúa la carga.");
+    if (!batch.length) return result;
+    result.push(...batch);
+  }
+  throw new DemoSeedError("Directorio inesperadamente grande. Revisar el destino antes de cargar.");
+}
 async function run() {
-  if (process.env.DEMO_SEED_ALLOWED !== "true" || process.env.DEMO_ACCEPT_SAMPLE_DATA !== "true") throw new Error("Carga deshabilitada: requiere aceptar expresamente el destino y los datos de ejemplo.");
-  if (!base || !secret?.startsWith("sb_secret_") || !password || password.length<16 || !expected) throw new Error("Falta configuración privada para la carga ficticia.");
+  if (!checkOnly && (env.DEMO_SEED_ALLOWED !== "true" || env.DEMO_ACCEPT_SAMPLE_DATA !== "true")) throw new DemoSeedError("Carga deshabilitada: requiere aceptar expresamente el destino y los datos de ejemplo.");
+  if (!base || !secret?.startsWith("sb_secret_") || (!checkOnly && (!password || password.length<16)) || !expected) throw new DemoSeedError("Falta configuración privada para la carga ficticia.");
   const url = new URL(base);
-  if (url.origin !== base || url.protocol !== "https:" || url.hostname !== `${expected}.supabase.co` || !/^[a-z0-9]{20}$/.test(expected)) throw new Error("El destino no coincide con el proyecto autorizado.");
+  if (url.origin !== base || url.protocol !== "https:" || url.hostname !== `${expected}.supabase.co` || !/^[a-z0-9]{20}$/.test(expected)) throw new DemoSeedError("El destino no coincide con el proyecto autorizado.");
   const fixture = JSON.parse(fs.readFileSync(new URL("../supabase/fixtures/accounts.json", import.meta.url), "utf8"));
-  const existingProfiles = await api("/rest/v1/profiles?select=id,seed_tag&limit=1000");
-  if (existingProfiles.some(p=>p.seed_tag!==tag)) throw new Error("El proyecto contiene perfiles ajenos a esta semilla. No se modifica.");
+  const existingProfiles = await list("profiles", "id,seed_tag,state,document_number,program_id" );
+  const existingRoles = await list("user_roles", "user_id,role", "user_id,role" );
   const authUsers=[];
   for (let page=1;page<=20;page++) {
     const result=await api(`/auth/v1/admin/users?page=${page}&per_page=100`);
+    if (!Array.isArray(result?.users)) throw new DemoSeedError("Respuesta Auth no válida. No se continúa la carga.");
     authUsers.push(...result.users);
     if(result.users.length<100) break;
-    if(page===20) throw new Error("Directorio inesperadamente grande: revisar el destino.");
+    if(page===20) throw new DemoSeedError("Directorio inesperadamente grande: revisar el destino.");
   }
-  if(authUsers.some(u=>u.app_metadata?.seed_tag!==tag)) throw new Error("Existen cuentas Auth ajenas a esta semilla. No se modifica el proyecto.");
+  const ownership = planDemoAccounts(fixture, existingProfiles, existingRoles, authUsers, uuid);
+  const structures = [
+    ["programs", [0,1,2,3,4].map(i=>`program-${i}`)], ["periods", ["period"]],
+    ["subjects", [0,1,2,3].map(i=>`subject-${i}`)], ["groups", [0,1,2,3,4,5].map(i=>`group-${i}`)],
+    ["categories", [0,1,2,3].flatMap(i=>[0,1].map(n=>`category-${i}-${n}`))],
+    ["tasks", [0,1,2,3,4,5].flatMap(i=>[0,1].map(n=>`task-${i}-${n}`))],
+  ];
+  for (const [table, names] of structures) checkDemoStructure(table, await list(table), new Set(names.map(uuid)));
+  const previousSubmissions = await list("submissions", "id,student_id,task_id");
+  const ownedIds = new Set(ownership.plans.flatMap(plan=>plan.user?[plan.user.id]:[]));
+  const taskIds = new Set(structures.find(([table])=>table==="tasks")[1].map(uuid));
+  if (previousSubmissions.some(row=>!ownedIds.has(row.student_id)||!taskIds.has(row.task_id)||row.id!==uuid(`submission-${row.student_id}-${row.task_id}`))) {
+    throw new DemoSeedError("Hay entregas ajenas a la muestra. Se conserva su historial y se detiene la carga.");
+  }
+  const summary = { sampleAccounts: fixture.accounts.length, newAuthAccounts: ownership.plans.filter(plan=>!plan.user).length,
+    newProfiles: ownership.plans.filter(plan=>!plan.profile).length, preservedProfiles: ownership.preservedProfiles, preservedAuthUsers: ownership.preservedAuthUsers };
+  if (checkOnly) return { ...summary, mode: "check", writes: 0 };
+  if (ownership.plans.some(plan=>plan.user || plan.profile)) throw new DemoSeedError("La muestra ya tiene una carga iniciada. No se repite ni repara automáticamente; usa seed:check y revisa su estado antes de continuar.");
   const accounts=[];
-  for(const item of fixture.accounts) {
-    if(!item.email.endsWith(".invalid")) throw new Error("La semilla solo admite direcciones ficticias .invalid.");
-    let user=authUsers.find(u=>u.email===item.email);
-    if(!user) user=await api("/auth/v1/admin/users",{email:item.email,password:demoPassword(password,item.fixture_id),email_confirm:true,app_metadata:{seed_tag:tag}},"POST");
+  for(const plan of ownership.plans) {
+    const { item } = plan;
+    if(!item.email.toLowerCase().endsWith(".invalid")) throw new DemoSeedError("La semilla solo admite direcciones ficticias .invalid.");
+    const user=await api("/auth/v1/admin/users",{email:item.email,password:demoPassword(password,item.fixture_id),email_confirm:true,app_metadata:{seed_tag:tag,fixture_id:item.fixture_id}},"POST");
+    if (!user || typeof user.id!=="string" || !/^[0-9a-f-]{36}$/i.test(user.id)) throw new DemoSeedError("Respuesta de alta no válida. Revisar las cuentas creadas antes de repetir.");
+    if (user.email?.toLowerCase() !== item.email.toLowerCase() || user.app_metadata?.seed_tag !== tag || user.app_metadata.fixture_id !== item.fixture_id
+      || authUsers.some(existing=>existing.id===user.id) || existingProfiles.some(existing=>existing.id===user.id) || accounts.some(existing=>existing.id===user.id)) {
+      throw new DemoSeedError("El alta no devolvió una identidad nueva y reconocida de la muestra. No se vincula ni modifica otro perfil.");
+    }
     accounts.push({...item,id:user.id});
     await rows("profiles",[{id:user.id,full_name:item.full_name,document_number:item.document_number,seed_tag:tag}]);
     await api("/rest/v1/user_roles?on_conflict=user_id,role",[{user_id:user.id,role:item.role}],"POST","resolution=ignore-duplicates,return=minimal");
@@ -67,7 +106,7 @@ async function run() {
   const teacherIndex=[0,0,1,2,2,3];
   await api("/rest/v1/teacher_groups?on_conflict=teacher_id,group_id",groups.map((g,i)=>({group_id:g.id,teacher_id:teachers[teacherIndex[i]].id})),"POST","resolution=ignore-duplicates,return=minimal");
   const academic=accounts.find(a=>a.role==="academic_admin");
-  await api("/rest/v1/user_permissions?on_conflict=user_id,permission",["structure.manage","enrollment.manage","evaluation.manage","identity.manage","period.close"].map(permission=>({user_id:academic.id,permission})),"POST","resolution=ignore-duplicates,return=minimal");
+  await api("/rest/v1/user_permissions?on_conflict=user_id,permission",["structure.manage","enrollment.manage","evaluation.manage","identity.manage","period.close","contact.manage"].map(permission=>({user_id:academic.id,permission})),"POST","resolution=ignore-duplicates,return=minimal");
   const enrollments=[]; let a=0,b=0;
   for(const student of accounts.filter(p=>p.role==="student")) {
     const software=student.program===programs[0].name;
@@ -91,12 +130,23 @@ async function run() {
     }
   }
   await rows("submissions",submissions); await rows("submission_versions",versions);
-  for(const submission of submissions.filter(s=>s.grade!==null)) {
+  const previousSubmissionIds = new Set(previousSubmissions.map(row=>row.id));
+  for(const submission of submissions.filter(s=>s.grade!==null && !previousSubmissionIds.has(s.id))) {
     const history=await api(`/rest/v1/grade_history?submission_id=eq.${submission.id}&select=id&limit=1`);
     if(!history.length) await api("/rest/v1/grade_history",{submission_id:submission.id,old_grade:null,new_grade:submission.grade,actor_id:submission.graded_by,reason:"Calificación ficticia inicial"},"POST","return=minimal");
   }
-  fs.mkdirSync("work",{recursive:true});
-  fs.writeFileSync("work/seed-map.json",JSON.stringify({tag,project:expected,accounts:accounts.map(({fixture_id,id,role})=>({fixture_id,id,role})),period:period.id},null,2)+"\n",{mode:0o600});
-  console.log("Carga ficticia preparada en el proyecto autorizado. No se enviaron correos. No se imprimen contraseñas.");
+  await writeMap({tag,project:expected,accounts:accounts.map(({fixture_id,id,role})=>({fixture_id,id,role})),period:period.id});
+  return { ...summary, mode: "write" };
 }
-run().catch(()=>{console.error("Carga detenida. Revisar configuración, destino y registros antes de repetir; no se muestran datos privados.");process.exitCode=1;});
+return run();
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  runDemoSeed({checkOnly:process.argv.includes("--check")}).then(summary=>{
+    console.log(summary.mode === "check" ? "Comprobación de solo lectura completada. No se creó ni modificó ninguna cuenta." : "Carga de ejemplo completada. Las cuentas ajenas a la muestra se conservaron. No se enviaron correos.");
+    console.log(`Muestra: ${summary.sampleAccounts} cuentas; nuevas cuentas Auth: ${summary.newAuthAccounts}; perfiles propios conservados: ${summary.preservedProfiles}.`);
+  }).catch(error=>{
+    console.error(error instanceof DemoSeedError ? error.message : "Carga detenida. Revisar destino y registros antes de repetir; no se muestran datos privados.");
+    process.exitCode=1;
+  });
+}

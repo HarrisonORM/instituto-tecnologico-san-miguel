@@ -4,6 +4,8 @@ Este documento resume el avance; PRODUCT.md sigue siendo la fuente de requisitos
 
 Actualización del 8 de noviembre: landing y salud pública observadas; primer administrador y MFA confirmados por el usuario. El segundo administrador sigue pendiente. La nueva verificación contextual pasó las comprobaciones locales con 21 migraciones; falta aplicar únicamente 021 en el proyecto existente y publicar ese código. El inventario histórico siguiente no reemplaza el bloque actual de ESTADO.md. Antes de cargar datos de ejemplo, adaptar la semilla para preservar cuentas propias.
 
+Actualización del siguiente bloque: el cargador ya conserva las cuentas propias y tiene comprobación de solo lectura y trece pruebas locales. Aún falta confirmar la corrección de roles y 023, revisar los conteos reales y autorizar la carga. Ver DATOS-DE-DEMOSTRACION.md. Las notas de semilla pendiente de adaptación en los apartados históricos se sustituyen por este estado; la carga remota sigue pendiente.
+
 ## Evidencia actual
 
 - Hay una aplicación Next.js en un solo repositorio: interfaz y API, con landing, acceso, recuperación, cuatro portales, datos de ejemplo, navegación por rol y preferencias ES/EN/temas.

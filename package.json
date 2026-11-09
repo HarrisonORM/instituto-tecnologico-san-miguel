@@ -22,6 +22,8 @@
     "qa:mfa": "node scripts/qa-mfa-feedback.mjs",
     "test:motion": "node --test scripts/motion-preferences.test.mjs",
     "test:services": "node --test scripts/supabase-probe.test.mjs",
+    "test:seed": "node --test scripts/demo-seed.test.mjs",
+    "seed:check": "node --env-file-if-exists=.env.local scripts/seed-demo.mjs --check",
     "seed:demo": "node --env-file-if-exists=.env.local scripts/seed-demo.mjs",
     "demo:credential": "node --env-file-if-exists=.env.local scripts/show-demo-credential.mjs",
     "backup:project": "node --env-file-if-exists=.env.local scripts/backup-project.mjs",

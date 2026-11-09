@@ -1,5 +1,15 @@
 # Estado y siguiente paso
 
+## Cargador preparado para conservar las cuentas propias (8 de noviembre de 2026)
+
+El usuario pidió continuar y recordó explicaciones breves en los commits. Se actualizó esa preferencia en AGENTS.md y PRODUCT.md. El siguiente bloque prepara los datos de demostración sin cargar servicios remotos; todavía falta confirmación del resultado de la corrección de roles y 023.
+
+El cargador ya no rechaza globalmente la presencia de cuentas propias. Las conserva y comprueba procedencia de cada identidad de ejemplo, documentos, rol único, estado, estructura y respuestas Auth antes de vincular datos. Añade seed:check de solo lectura y test:seed. Las 47 cuentas de ejemplo serían adicionales a las propias. La carga de escritura sigue apagada por defecto, y una muestra ya iniciada se detiene sin reparar o restaurar cambios automáticamente. Los permisos iniciales del administrativo sintético cubren las seis funciones existentes.
+
+Trece pruebas del cargador completo con transporte y almacenamiento simulados y lint aprobados. Incluyen cero escrituras en comprobación, preservación del administrador, colisiones, roles/cuentas modificados, cierre/suspensión, carga parcial, destino y alta inesperados. No se ejecutó seed:demo ni seed:check contra Supabase, ni consulta de credenciales, correo, push o despliegue. No se repitieron build/tipos/SQL al no cambiar aplicación ni migraciones. Guía en DATOS-DE-DEMOSTRACION.md.
+
+Siguiente paso: confirmar la corrección y 023; después ejecutar manualmente solo seed:check y revisar los conteos antes de autorizar cualquier carga. Conservar el estado previo si el diagnóstico señala conflicto. Los apartados siguientes documentan bloques anteriores.
+
 ## Conflicto antiguo separado del autenticador (8 de noviembre de 2026)
 
 La captura del usuario muestra la interfaz nueva con una cuenta que aún tiene dos roles. Confirmó que todavía no ejecutó ambos archivos previos: corrección específica y actualización 023. Esto deja un requisito pendiente; la captura no prueba que el código TOTP fuese incorrecto. Se encontró un defecto de la interfaz: ofrecía resolver un conflicto antiguo mediante assign_account_role, aunque 023 exige resolver esos conflictos antes de instalarse y la nueva RPC admite un máximo de un rol esperado.

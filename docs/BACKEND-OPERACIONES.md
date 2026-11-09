@@ -86,9 +86,9 @@ No hay persistencia de tokens en localStorage ni diseño visual aplicado. Faltan
 
 ## Semilla y copias: comandos preparados, NO ejecutados
 
-`npm.cmd run seed:demo` exige DEMO_SEED_ALLOWED=true, DEMO_ACCEPT_SAMPLE_DATA=true, DEMO_PROJECT_REF coincidente y DEMO_SEED_PASSWORD de al menos dieciséis caracteres. Rechaza cuentas o perfiles ajenos a su etiqueta. Las identidades usan .invalid y Auth administrativo, sin correos. Cada contraseña se deriva de forma distinta mediante HMAC; el valor de entorno actúa como secreto maestro, no como contraseña compartida.
+`npm.cmd run seed:demo` exige DEMO_SEED_ALLOWED=true, DEMO_ACCEPT_SAMPLE_DATA=true, DEMO_PROJECT_REF coincidente y DEMO_SEED_PASSWORD de al menos dieciséis caracteres. Conserva las cuentas propias adicionales; rechaza colisiones de identidad y no adopta perfiles sin procedencia reconocida. seed:check permite comprobar sin escribir; una muestra iniciada no se repite ni repara automáticamente. Ver DATOS-DE-DEMOSTRACION.md. Las identidades usan .invalid y Auth administrativo, sin correos. Cada contraseña se deriva de forma distinta mediante HMAC; el valor de entorno actúa como secreto maestro, no como contraseña compartida.
 
-La estructura propuesta contiene dos carreras, cuatro materias, seis grupos, un período y dos categorías 60/40, con tareas y estados variados. Los nombres, fechas y porcentajes son datos de ejemplo sujetos a aceptación para la demostración, no decisiones institucionales aprobadas. La semilla no aplica migraciones y no debe usarse en un proyecto con datos reales. No cambia contraseñas de cuentas que ya existen en una repetición.
+La estructura de ejemplo contiene cinco carreras (matrículas en dos), cuatro materias, seis grupos, un período y dos categorías 60/40, con tareas y estados variados. Los nombres, fechas y porcentajes son datos de ejemplo sujetos a aceptación para la demostración, no decisiones institucionales aprobadas. La semilla no aplica migraciones y no debe usarse en un proyecto con datos reales. No cambia contraseñas de cuentas que ya existen en una repetición.
 
 `npm.cmd run demo:credential -- persona-01` puede mostrar una credencial ficticia únicamente al operador local si DEMO_CREDENTIAL_ACCESS=true. Es una consulta sensible deliberada; nunca ejecutarla en CI, servidor, logs públicos o chat. No se ha ejecutado durante este trabajo.
 
