@@ -37,8 +37,8 @@ Mantén una única fuente de requisitos en PRODUCT.md. Actualiza el estado al ce
 
 ## Mensajes de commit
 
-- Preferencia confirmada del usuario: cada commit debe tener un título claro y un cuerpo detallado en español.
-- Describir los cambios concretos de ese commit, su finalidad y las comprobaciones realmente ejecutadas, con sus resultados y límites relevantes.
+- Preferencia actualizada del usuario: cada commit debe tener un título claro y una explicación breve en español.
+- Resumir los cambios, su finalidad y la comprobación principal en uno o dos párrafos cortos. Mantener el detalle adicional en docs/ESTADO.md cuando haga falta.
 - Agrupar cambios relacionados en commits comprensibles; un mensaje genérico como «cambios» o «actualización» no es suficiente.
 - Conservar el historial existente. Esta preferencia se aplica a los commits siguientes, salvo que el usuario pida reescribir los anteriores.
 
