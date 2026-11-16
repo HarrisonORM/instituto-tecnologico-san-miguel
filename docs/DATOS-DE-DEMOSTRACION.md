@@ -6,7 +6,7 @@ El bloqueo anterior rechazaba cualquier perfil o usuario Auth ajeno a la etiquet
 
 ## Primero comprobar, sin cargar
 
-Completar y confirmar antes la corrección de roles antiguos y 023. Este bloque no da por aplicada esa actualización remota: falta recibir su resultado.
+El 16 de noviembre de 2026 el propietario confirmó la corrección de roles antiguos y la instalación de 023. No repetir esas operaciones. La ejecución posterior de seed:check terminó correctamente: 47 cuentas de muestra, 47 altas Auth necesarias y cinco perfiles propios conservados. No se realizó la carga. El detalle y los límites de la comprobación están en ESTADO.md.
 
 En .env.local conservar las claves existentes sin compartirlas y configurar DEMO_PROJECT_REF con la referencia del proyecto dedicado. Mantener DEMO_SEED_ALLOWED=false y DEMO_ACCEPT_SAMPLE_DATA=false. Ejecutar manualmente:
 
@@ -34,4 +34,4 @@ Los porcentajes 60/40, actividades, notas y fechas del cargador son ejemplos par
 
 Trece pruebas ejecutan el cargador con transporte y almacenamiento simulados, sin red ni .env.local: comprobación con cero escrituras, alta de 47 cuentas adicionales preservando administrador/rol, colisiones de correo/documento/perfil, rol cambiado o duplicado, estructura ajena, carga parcial, suspensión/cierre, destino incorrecto y respuesta Auth inesperada. Una repetición conserva el nombre editado y la nota existente al detenerse sin escribir. ESLint aprobado.
 
-No se consultó ni modificó Supabase, se enviaron correos ni se mostraron credenciales. Estas pruebas no certifican cuotas, entrega de correo, persistencia real ni el recorrido académico conectado. No se repitieron build, tipos o SQL: el cambio solo afecta herramientas Node y documentación, sin modificar interfaz o migraciones.
+Las trece pruebas locales anteriores no consultaron ni modificaron Supabase. Posteriormente se ejecutó únicamente el diagnóstico remoto de solo lectura indicado arriba, sin mostrar credenciales ni enviar correos. Estas comprobaciones no certifican cuotas, entrega de correo, persistencia de una carga real ni el recorrido académico conectado. No se repitieron build, tipos o SQL: este último bloque solo actualiza documentación, sin modificar interfaz o migraciones.

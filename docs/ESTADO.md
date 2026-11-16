@@ -1,5 +1,13 @@
 # Estado y siguiente paso
 
+## Rol único confirmado y muestra comprobada (16 de noviembre de 2026)
+
+El usuario confirmó que la cuenta con conflicto quedó únicamente como Docente y que la actualización 023 terminó correctamente en Supabase. Es confirmación del propietario; no se volvió a ejecutar ninguna migración ni se inspeccionó remotamente la definición de la restricción.
+
+Se ejecutó npm.cmd run seed:check contra el proyecto configurado. El primer intento se detuvo en la primera consulta por EACCES del entorno; tras conceder acceso de red, el comando terminó con código 0: 47 cuentas de muestra, 47 altas Auth necesarias y cinco perfiles propios conservados. El diagnóstico no encontró los conflictos que comprueba el cargador. No creó ni modificó cuentas o datos, no generó credenciales ni envió correos. Esta lectura no prueba todavía una carga real ni el recorrido académico conectado.
+
+Siguiente paso: revisar estos conteos con el propietario antes de autorizar la carga de las 47 cuentas adicionales. La escritura sigue fuera del alcance actual; no se ejecutaron seed:demo, demo:credential, backup:project, push ni despliegue. No hay cambios de aplicación: se revisan consistencia documental y git diff --check, sin repetir pruebas de código ya aprobadas.
+
 ## Cargador preparado para conservar las cuentas propias (8 de noviembre de 2026)
 
 El usuario pidió continuar y recordó explicaciones breves en los commits. Se actualizó esa preferencia en AGENTS.md y PRODUCT.md. El siguiente bloque prepara los datos de demostración sin cargar servicios remotos; todavía falta confirmación del resultado de la corrección de roles y 023.
