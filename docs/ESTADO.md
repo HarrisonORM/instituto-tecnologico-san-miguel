@@ -1,5 +1,11 @@
 # Estado y siguiente paso
 
+## Guía educativa en PDF (16 de noviembre de 2026)
+
+Se preparó docs/guia-proyecto-instituto-san-miguel.pdf para estudiantes de segundo semestre: 45 páginas con índice navegable, arquitectura, tecnologías y herramientas efectivamente utilizadas, modelo relacional, responsabilidades de Supabase, seguridad y fragmentos reales reformateados con explicación por líneas. Incluye glosario, ejercicios y fuentes oficiales, sin credenciales ni identificadores personales. Distingue implementaciones, pruebas locales, confirmaciones del propietario y lectura remota; conserva como pendientes la carga de muestra, el promedio provisional y los recorridos conectados.
+
+Verificación del documento: extracción y geometría de las 45 páginas sin incidencias; revisión de todas las páginas en láminas de contacto y ampliaciones de portada/código; índice enlazado a las lecciones y bibliografía externa. Copia de entrega en la carpeta outputs del espacio de trabajo. Se actualizó README para enlazar el material y retirar su resumen antiguo de 21 migraciones. Solo se modificó documentación, sin nuevas pruebas de aplicación, consultas o escrituras Supabase, correo, push ni despliegue. La preparación de datos continúa en el estado descrito a continuación.
+
 ## Rol único confirmado y muestra comprobada (16 de noviembre de 2026)
 
 El usuario confirmó que la cuenta con conflicto quedó únicamente como Docente y que la actualización 023 terminó correctamente en Supabase. Es confirmación del propietario; no se volvió a ejecutar ninguna migración ni se inspeccionó remotamente la definición de la restricción.

@@ -2,12 +2,13 @@
 
 Aplicación universitaria ficticia de portafolio, prevista para celular y computador, con una landing pública y áreas protegidas para estudiantes, docentes y personal autorizado.
 
-**Estado:** landing B+C, acceso, cuatro portales y vista previa con 47 identidades ficticias implementados. El usuario confirmó su primer administrador y MFA. La verificación contextual está implementada localmente, con 21 migraciones y tres suites SQL comprobadas. Para publicarla hay que aplicar únicamente la migración 021 antes del nuevo frontend: [pasos de activación](docs/VERIFICACION-CONTEXTUAL.md). La integración académica real sigue pendiente. Ver [estado actual](docs/ESTADO.md).
+**Estado:** landing B+C, acceso, cuatro portales y vista previa implementados; 23 migraciones y suites SQL comprobadas localmente. El propietario confirmó administrador, MFA y actualización 023 con rol único. La comprobación remota de la muestra terminó correctamente: 47 cuentas adicionales pendientes de crear y cinco perfiles propios conservados, sin carga. La integración académica real sigue pendiente. Ver [estado actual](docs/ESTADO.md).
 
 ## Documentos del proyecto
 
 | Documento | Para qué sirve |
 |---|---|
+| [Guía de estudio en PDF](docs/guia-proyecto-instituto-san-miguel.pdf) | 45 páginas para segundo semestre: tecnologías, arquitectura, Supabase, código explicado por líneas, glosario y ejercicios. |
 | [PRODUCT.md](PRODUCT.md) | Requisitos actuales y distinción entre acuerdos, propuestas y decisiones abiertas. |
 | [Plan de trabajo](docs/PLAN.md) | Etapas de principio a fin y cómo comprobar que termina cada una. |
 | [Estado](docs/ESTADO.md) | Avance actual, comprobaciones y siguiente bloque. |
@@ -37,7 +38,7 @@ Aplicación universitaria ficticia de portafolio, prevista para celular y comput
 
 ## Cómo continuar
 
-La gestión de personas usa directorio, ficha e invitación a todo el ancho, un único rol por persona y permisos académicos independientes. Para activar esta revisión, resolver los conflictos antiguos, aplicar solo 023 después de 022 y publicar el frontend nuevo: [guía de gestión de personas](docs/GESTION-PERSONAS.md). Comprobado localmente; su activación remota corresponde al propietario.
+La gestión de personas usa directorio, ficha e invitación a todo el ancho, un único rol por persona y permisos académicos independientes. El propietario confirmó la corrección del conflicto antiguo y la instalación de 023; no repetirlas. El siguiente bloque pendiente es revisar y autorizar la carga controlada de la muestra: [preparación de datos](docs/DATOS-DE-DEMOSTRACION.md). La [guía de gestión de personas](docs/GESTION-PERSONAS.md) conserva los detalles de instalación y operación.
 
 Abre esta carpeta en VS Code y revisa [el estado del proyecto](docs/ESTADO.md), que distingue los comandos configurados de las comprobaciones ya ejecutadas.
 
