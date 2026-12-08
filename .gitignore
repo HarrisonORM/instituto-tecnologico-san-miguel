@@ -16,6 +16,7 @@ next-env.d.ts
 !.env.*.example
 *.pem
 *.key
+accesos-demostracion-san-miguel*.xlsx
 
 # Estado local de herramientas y copias privadas
 .vercel/

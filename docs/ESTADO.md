@@ -1,5 +1,15 @@
 # Estado y siguiente paso
 
+## Adjuntos visibles y comentario único preparados (7 de diciembre de 2026)
+
+El propietario informó que no veía cómo anexar documentos y pidió retirar la opción de comentario en inglés. El selector ya existía, pero solo se mostraba en una entrega nueva o con reemplazo autorizado. La actividad del recorrido anterior ya tenía una versión confirmada y nota 4.2; no se autorizó automáticamente otra entrega ni se modificaron sus datos.
+
+La ficha ahora muestra una sección explícita de documentos adjuntos, los archivos de la versión actual o el estado vacío. Si la entrega está bloqueada, explica cómo pedir autorización de reemplazo al docente. En una entrega nueva o reemplazo autorizado, «Anexar documentos (opcional)» presenta el selector nativo con botón visible, ayuda accesible y los límites existentes: PDF/JPG/PNG, hasta tres archivos de 2 MB. Conserva el historial, la entrega única y las validaciones de subida. El comentario tiene un solo campo: se retiraron la entrada inglesa y la llamada adicional a set_translation, sin borrar contenido previo ni quitar el idioma de la interfaz.
+
+Comprobación local: lint, compilación optimizada y TypeScript correctos; nueve pruebas de privacidad aprobadas. Se renderizó el componente real en seis estados estáticos de React: entrega nueva, confirmada, reemplazo autorizado, archivos actuales/ajenos, docente e inglés. Selector y ayuda enlazada presentes cuando corresponde; bloqueo explicado; descargas sin duplicar ni incluir otra versión; campo de comentario inglés ausente. No equivale a una interacción visual de navegador ni a una subida real. La revisión de pantalla sigue siendo manual por elección del propietario. Sin cambios SQL, escrituras Supabase, correo, push o despliegue: falta publicar el commit para verlo en la web. El Excel privado copiado al repositorio se conserva y su nombre queda excluido de Git.
+
+Detector único sobre portal.tsx y globals.css: ningún hallazgo primario ni de TSX; 66 avisos advisory en CSS, del mismo alcance histórico de deriva de tipografía, colores y radios. No se reparó ni canonizó esa deriva en este ajuste. Revisión de formato con git diff --check correcta.
+
 ## Listado privado de accesos entregado (7 de diciembre de 2026)
 
 El propietario solicitó expresamente un Excel o PDF con los nombres, correos, contraseñas y roles de las cuentas creadas. Se generó un Excel privado fuera del repositorio con las 47 cuentas de demostración, filtros por columna y encabezado inmovilizado. Recoge los datos y contraseñas iniciales de la carga; los cambios posteriores no se reflejan. Excluye los cinco perfiles propios conservados y la clave maestra de la muestra.
