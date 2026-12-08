@@ -50,6 +50,59 @@ function localService() {
   return { users, tables, requests, maps, fetchImpl, run: options => runDemoSeed({ env, fetchImpl, writeMap: value => maps.push(value), ...options }) };
 }
 const writes = service => service.requests.filter(request => request.method !== "GET");
+test("un fallo DNS inicial se explica sin afirmar una pausa ni iniciar escrituras", async () => {
+  for (const code of ["ENOTFOUND", "EAI_AGAIN"]) {
+    for (const checkOnly of [true, false]) {
+      const methods = [];
+      const service = localService();
+      const fetchImpl = async (_url, options) => {
+        methods.push(options.method);
+        throw new TypeError("private transport detail", { cause: { code } });
+      };
+      await assert.rejects(service.run({ checkOnly, fetchImpl }), error => {
+        assert.match(error.message, /resolver la dirección/);
+        assert.match(error.message, /no un diagnóstico confirmado/);
+        assert.doesNotMatch(error.message, /private transport detail|sb_secret_synthetic/);
+        return true;
+      });
+      assert.deepEqual(methods, ["GET"]);
+      assert.equal(service.maps.length, 0);
+    }
+  }
+});
+test("un error de conexión desconocido no expone credenciales ni se reintenta", async () => {
+  let requests = 0;
+  const service = localService();
+  await assert.rejects(service.run({ checkOnly: true, fetchImpl: async () => {
+    requests++;
+    throw new Error("sb_secret_synthetic private transport detail");
+  } }), error => {
+    assert.match(error.message, /No se pudo conectar/);
+    assert.doesNotMatch(error.message, /sb_secret_synthetic|private transport detail/);
+    return true;
+  });
+  assert.equal(requests, 1);
+  assert.equal(service.maps.length, 0);
+});
+test("un timeout de alta no se reintenta ni afirma que no hubo cambios remotos", async () => {
+  const service = localService();
+  const originalFetch = service.fetchImpl;
+  let attemptedCreates = 0;
+  const fetchImpl = async (url, options) => {
+    if (options.method === "POST") {
+      assert.equal(new URL(url).pathname, "/auth/v1/admin/users");
+      attemptedCreates++;
+      const error = new Error("private timeout detail"); error.name = "TimeoutError";
+      throw error;
+    }
+    return originalFetch(url, options);
+  };
+  await assert.rejects(service.run({ fetchImpl }), /escritura podría haberse recibido/);
+  assert.equal(attemptedCreates, 1);
+  assert.equal(service.tables.profiles.length, 1);
+  assert.equal(service.tables.user_roles.length, 1);
+  assert.equal(service.maps.length, 0);
+});
 test("los nombres o carreras no validos se detectan en toda la muestra", () => {
   const badName = globalThis.structuredClone(fixture); badName.accounts[30].full_name = "";
   assert.throws(()=>planDemoAccounts(badName, [], [], [], ()=>"unused"), /47 cuentas autorizadas/);

@@ -6,6 +6,8 @@ El bloqueo anterior rechazaba cualquier perfil o usuario Auth ajeno a la etiquet
 
 ## Primero comprobar, sin cargar
 
+Actualización del 7 de diciembre: la nueva comprobación no pudo consultar datos porque el subdominio del proyecto no resolvió en DNS (ENOTFOUND), aunque supabase.com sí resolvió y el destino local coincide. Falta comprobar el estado en el panel. Una pausa es posible, pero no está confirmada. Si aparece Resume project, reanudar el proyecto existente y esperar a que esté operativo; después repetir solo seed:check. No reinstalar migraciones ni crear un proyecto sustituto. Referencia oficial: [pausa y reanudación](https://supabase.com/docs/guides/platform/free-project-pausing).
+
 El 16 de noviembre de 2026 el propietario confirmó la corrección de roles antiguos y la instalación de 023. No repetir esas operaciones. La ejecución posterior de seed:check terminó correctamente: 47 cuentas de muestra, 47 altas Auth necesarias y cinco perfiles propios conservados. No se realizó la carga. El detalle y los límites de la comprobación están en ESTADO.md.
 
 En .env.local conservar las claves existentes sin compartirlas y configurar DEMO_PROJECT_REF con la referencia del proyecto dedicado. Mantener DEMO_SEED_ALLOWED=false y DEMO_ACCEPT_SAMPLE_DATA=false. Ejecutar manualmente:
@@ -31,6 +33,8 @@ El archivo privado work/seed-map.json contiene solo referencias operativas y se 
 Los porcentajes 60/40, actividades, notas y fechas del cargador son ejemplos para revisar, no reglas institucionales nuevas. No usar la herramienta en un proyecto con historial real ni retirar protecciones para forzar una repetición.
 
 ## Comprobaciones realizadas
+
+El bloque del 7 de diciembre amplía a 16 las pruebas locales del cargador. Incluye errores DNS iniciales sin escrituras en modo de consulta y carga, ocultación de datos privados de transporte y un timeout después de intentar un alta Auth sin reintentar ni afirmar ausencia de cambios remotos. Las trece pruebas siguientes describen la base anterior; siguen incluidas.
 
 Trece pruebas ejecutan el cargador con transporte y almacenamiento simulados, sin red ni .env.local: comprobación con cero escrituras, alta de 47 cuentas adicionales preservando administrador/rol, colisiones de correo/documento/perfil, rol cambiado o duplicado, estructura ajena, carga parcial, suspensión/cierre, destino incorrecto y respuesta Auth inesperada. Una repetición conserva el nombre editado y la nota existente al detenerse sin escribir. ESLint aprobado.
 

@@ -1,5 +1,13 @@
 # Estado y siguiente paso
 
+## Reanudación detenida por resolución DNS (7 de diciembre de 2026)
+
+Al retomar el siguiente bloque se repitió seed:check antes de cualquier carga. El destino configurado coincide con el proyecto dedicado. La primera consulta GET falló con ENOTFOUND incluso con acceso de red fuera del sandbox; la resolución de supabase.com como control sí funcionó, pero la del subdominio del proyecto no. No se obtuvo una respuesta HTTP ni se consultaron los registros actuales. La lectura correcta del 16 de noviembre sigue siendo histórica; no acredita la disponibilidad actual. No se ejecutó seed:demo ni se cambiaron banderas o contraseñas, enviaron correos, aplicaron migraciones, hicieron copias, push o despliegue.
+
+Una pausa por inactividad es una posibilidad documentada por Supabase, pero DNS no confirma esa causa. Se solicitó al propietario comprobar si el panel muestra Paused/Resume project o Active/Healthy; el resultado sigue pendiente. Si está pausado, debe reanudarse el mismo proyecto, sin reinstalar SQL ni crear otro destino. Después se repetirá únicamente seed:check y se revisarán los conteos antes de avanzar con la muestra.
+
+Se mejoraron los errores del cargador para distinguir resolución DNS, tiempo de espera y conexión sin exponer la excepción privada. No se añaden reintentos de escrituras: ante un timeout se advierte que una solicitud podría haberse recibido. Tres pruebas nuevas verifican DNS en ambos modos, error privado oculto y timeout de alta sin repetición; 16 pruebas locales del cargador y lint aprobados. Revisión de formato con git diff --check correcta. No corresponde repetir build, tipos o SQL al cambiar únicamente herramientas Node y documentación.
+
 ## Guía educativa en PDF (16 de noviembre de 2026)
 
 Se preparó docs/guia-proyecto-instituto-san-miguel.pdf para estudiantes de segundo semestre: 45 páginas con índice navegable, arquitectura, tecnologías y herramientas efectivamente utilizadas, modelo relacional, responsabilidades de Supabase, seguridad y fragmentos reales reformateados con explicación por líneas. Incluye glosario, ejercicios y fuentes oficiales, sin credenciales ni identificadores personales. Distingue implementaciones, pruebas locales, confirmaciones del propietario y lectura remota; conserva como pendientes la carga de muestra, el promedio provisional y los recorridos conectados.

@@ -23,11 +23,23 @@ function uuid(value) {
   return `${hex.slice(0,8)}-${hex.slice(8,12)}-4${hex.slice(13,16)}-a${hex.slice(17,20)}-${hex.slice(20,32)}`;
 }
 async function api(path, body, method = "GET", prefer = "return=representation") {
-  const response = await fetchImpl(`${base}${path}`, {
-    method, redirect: "error", signal: globalThis.AbortSignal.timeout(20000),
-    headers: { apikey: secret, "Content-Type": "application/json", Prefer: prefer },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
+  let response;
+  try {
+    response = await fetchImpl(`${base}${path}`, {
+      method, redirect: "error", signal: globalThis.AbortSignal.timeout(20000),
+      headers: { apikey: secret, "Content-Type": "application/json", Prefer: prefer },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch (error) {
+    const code = error?.cause?.code ?? error?.code;
+    if (["ENOTFOUND", "EAI_AGAIN"].includes(code)) {
+      throw new DemoSeedError("No se pudo resolver la dirección de Supabase. Revisa la URL y el estado del proyecto en el panel; una pausa es una posibilidad, no un diagnóstico confirmado. Conserva los registros antes de repetir una carga.");
+    }
+    if (error?.name === "TimeoutError" || ["ETIMEDOUT", "UND_ERR_CONNECT_TIMEOUT"].includes(code)) {
+      throw new DemoSeedError("Supabase no respondió dentro del tiempo permitido. Conserva los registros y comprueba el estado antes de repetir una carga; una solicitud de escritura podría haberse recibido.");
+    }
+    throw new DemoSeedError("No se pudo conectar con Supabase. Revisa la conexión y el estado del proyecto. Conserva los registros antes de repetir una carga; no se muestran datos privados.");
+  }
   if (!response.ok) throw new DemoSeedError(`Carga detenida por respuesta HTTP ${response.status}. Conservar los registros existentes y revisar antes de repetir.`);
   const text = await response.text(); return text ? JSON.parse(text) : null;
 }
