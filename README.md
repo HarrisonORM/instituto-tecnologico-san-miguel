@@ -2,7 +2,7 @@
 
 Aplicación universitaria ficticia de portafolio, prevista para celular y computador, con una landing pública y áreas protegidas para estudiantes, docentes y personal autorizado.
 
-**Estado:** landing B+C, acceso, cuatro portales y vista previa implementados; 23 migraciones y suites SQL comprobadas localmente. El propietario confirmó administrador, MFA y actualización 023 con rol único. El 7 de diciembre autorizó y se completó la carga de las 47 cuentas de muestra: 52 perfiles totales, con cinco propios conservados. Se comprobaron credenciales y lecturas RLS acotadas de estudiante/docente; el recorrido académico completo por la web sigue pendiente. Ver [estado actual](docs/ESTADO.md).
+**Estado:** landing B+C, acceso, cuatro portales y vista previa implementados; 23 migraciones y suites SQL comprobadas localmente. El propietario confirmó administrador, MFA y actualización 023 con rol único. El 7 de diciembre se completaron la carga autorizada de 47 cuentas de muestra, conservando cinco perfiles propios, y un recorrido por la API publicada: actividad, entrega textual, comentario, nota 4.2/5, historial y notificación. Aislamiento entre estudiantes y rechazo de autocalificación comprobados. La revisión visual manual y otros flujos siguen pendientes. Ver [estado actual](docs/ESTADO.md).
 
 ## Documentos del proyecto
 
@@ -38,7 +38,7 @@ Aplicación universitaria ficticia de portafolio, prevista para celular y comput
 
 ## Cómo continuar
 
-La gestión de personas usa directorio, ficha e invitación a todo el ancho, un único rol por persona y permisos académicos independientes. El propietario confirmó la corrección del conflicto antiguo y la instalación de 023; no repetirlas. La muestra ya está cargada y no debe repetirse: [datos y accesos privados](docs/DATOS-DE-DEMOSTRACION.md). El siguiente bloque es el recorrido académico por la web con docente y estudiante controlados. La [guía de gestión de personas](docs/GESTION-PERSONAS.md) conserva los detalles de instalación y operación.
+La gestión de personas usa directorio, ficha e invitación a todo el ancho, un único rol por persona y permisos académicos independientes. El propietario confirmó la corrección del conflicto antiguo y la instalación de 023; no repetirlas. La muestra ya está cargada y no debe repetirse: [datos y accesos privados](docs/DATOS-DE-DEMOSTRACION.md). El recorrido textual pasó por la API publicada; sigue la [revisión visual manual de sus resultados](docs/RECORRIDO-ACADEMICO-COMPROBADO.md), después archivos privados y reemplazos. La [guía de gestión de personas](docs/GESTION-PERSONAS.md) conserva los detalles de instalación y operación.
 
 Abre esta carpeta en VS Code y revisa [el estado del proyecto](docs/ESTADO.md), que distingue los comandos configurados de las comprobaciones ya ejecutadas.
 
