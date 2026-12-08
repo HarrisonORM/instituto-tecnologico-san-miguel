@@ -6,7 +6,7 @@ El bloqueo anterior rechazaba cualquier perfil o usuario Auth ajeno a la etiquet
 
 ## Primero comprobar, sin cargar
 
-Actualización del 7 de diciembre: la nueva comprobación no pudo consultar datos porque el subdominio del proyecto no resolvió en DNS (ENOTFOUND), aunque supabase.com sí resolvió y el destino local coincide. Falta comprobar el estado en el panel. Una pausa es posible, pero no está confirmada. Si aparece Resume project, reanudar el proyecto existente y esperar a que esté operativo; después repetir solo seed:check. No reinstalar migraciones ni crear un proyecto sustituto. Referencia oficial: [pausa y reanudación](https://supabase.com/docs/guides/platform/free-project-pausing).
+Actualización del 7 de diciembre: el propietario confirmó que el proyecto estaba pausado y comunicó haber pulsado la reanudación. La comprobación posterior todavía no pudo consultar datos porque el subdominio no resolvió en DNS (ENOTFOUND y NXDOMAIN en consulta pública), aunque supabase.com sí resolvió y el destino local coincide. Falta confirmar si el panel sigue restaurando o ya muestra Active/Healthy. Cuando el proyecto esté operativo y su dirección disponible, repetir solo seed:check. No reinstalar migraciones ni crear un proyecto sustituto. Referencia oficial: [pausa y reanudación](https://supabase.com/docs/guides/platform/free-project-pausing).
 
 El 16 de noviembre de 2026 el propietario confirmó la corrección de roles antiguos y la instalación de 023. No repetir esas operaciones. La ejecución posterior de seed:check terminó correctamente: 47 cuentas de muestra, 47 altas Auth necesarias y cinco perfiles propios conservados. No se realizó la carga. El detalle y los límites de la comprobación están en ESTADO.md.
 
