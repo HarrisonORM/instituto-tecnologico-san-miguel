@@ -1,5 +1,7 @@
 # Plan de principio a fin
 
+Actualización del 8 de diciembre de 2026: la revisión integral local y el promedio provisional aprobado están completados con pruebas repetibles. No cambia el criterio de finalización de las etapas: faltan aplicación remota de 024, publicación e integración externa, restauración y PWA. Ver REVISION-INTEGRAL-2026-12-08.md.
+
 Prioridad posterior del usuario: conectar el repositorio de GitHub con Vercel para una primera publicación revisable desde el celular. Pasos en PUBLICAR-VERCEL.md y pendientes concretos en PENDIENTES-HASTA-ENTREGA.md. Esa publicación inicial no declara terminadas la integración, la seguridad, el correo, la restauración ni la PWA.
 
 Este plan conserva el orden del encargo. PRODUCT.md contiene los requisitos y docs/ESTADO.md registra el avance; esta página no redefine reglas académicas.

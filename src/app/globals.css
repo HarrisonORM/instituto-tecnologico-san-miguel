@@ -96,6 +96,7 @@ table,.grade{font-variant-numeric:tabular-nums}
 .people-invitation>form{margin-top:28px;gap:24px}
 .people-invitation .form-two{gap:24px}
 .submission-attachments .list-row span{min-width:0;overflow-wrap:anywhere}
+.table-wrap{position:relative}
 .submission-attachments .list-row svg{flex-shrink:0}
 .submission-file-picker input{width:100%;min-width:0;font:inherit}
 .submission-file-picker input::file-selector-button{margin-right:12px;padding:12px 14px;border:0;border-radius:7px;background:var(--action);color:var(--action-ink);font:inherit;font-weight:650;cursor:pointer}

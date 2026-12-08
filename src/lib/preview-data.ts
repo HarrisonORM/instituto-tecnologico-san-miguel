@@ -45,7 +45,7 @@ export function createPreview(role: Role, full = false): Dataset {
     user_roles: fixtures.accounts.map(account => ({ id: `${account.fixture_id}-${account.role}`, user_id: account.fixture_id, role: account.role })),
     user_permissions: fixtures.accounts.filter(account => account.role === "academic_admin").flatMap(account => ["structure.manage", "enrollment.manage", "evaluation.manage", "period.close", "identity.manage", "contact.manage"].map(permission => ({ id: `${account.fixture_id}-${permission}`, user_id: account.fixture_id, permission }))),
     final_results: [], uploads: [], content_translations: [], rubrics: [], grade_history: [], contact_inquiries: [],
-    notifications: [{ id: "n1", kind: "welcome", read_at: null, created_at: "2026-11-07T08:00:00-05:00", title: "Bienvenido a tu espacio académico", title_en: "Welcome to your academic space" }],
+    notifications: fixtures.accounts.map(account => ({ id: `welcome-${account.fixture_id}`, user_id: account.fixture_id, kind: "welcome", read_at: null, created_at: "2026-11-07T08:00:00-05:00", title: "Bienvenido a tu espacio académico", title_en: "Welcome to your academic space" })),
     calendar_events: [{ id: "event1", title: "Encuentro de proyectos", title_en: "Project showcase", starts_at: "2026-11-18T10:00:00-05:00", ends_at: "2026-11-18T12:00:00-05:00" }],
     audit_events: role === "system_admin" ? [{ id: "audit1", action: "account_created", entity: "profiles", resource_id: "persona-01", created_at: "2026-11-07T08:00:00-05:00" }] : [], deletion_requests: [], identity_requests: [], invitation_jobs: [],
   };

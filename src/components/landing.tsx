@@ -15,9 +15,9 @@ export function PublicHeader() {
 export function PublicFooter() {
   const { t } = useUI(); return <footer className="public-footer"><div className="footer-main"><Logo /><p>{t("Un lugar para aprender, crear y conectar.", "A place to learn, create and connect.")}</p><Link href="/vista-previa">{t("Explorar los paneles de muestra", "Explore sample dashboards")}<Icon name="arrow" /></Link></div><div className="footer-bottom"><span>Instituto Tecnológico de San Miguel</span><Link href="/privacidad">{t("Privacidad y uso de datos", "Privacy and data use")}</Link></div></footer>;
 }
-export function Landing() {
+export function Landing({ initialProgram = "software" }: { initialProgram?: string }) {
   const { lang, t, reduced, setReduced } = useUI();
-  const [selected, setSelected] = useState(0); const [purpose, setPurpose] = useState<"mission" | "vision">("mission");
+  const [selected, setSelected] = useState(() => Math.max(0, programs.findIndex(program => program.slug === initialProgram))); const [purpose, setPurpose] = useState<"mission" | "vision">("mission");
   const hero = useRef<HTMLElement>(null); const program = programs[selected];
   useEffect(() => {
     const element = hero.current;
@@ -76,5 +76,5 @@ export function ContactForm({ selected = "software" }: { selected?: string }) {
 
 export function ProgramPage({ slug }: { slug: string }) {
   const { lang, t } = useUI(); const p = programs.find(item => item.slug === slug)!;
-  return <><PublicHeader /><main id="main"><section className="program-detail-hero"><div><Link className="text-link" href="/#programas">{t("Todos los programas", "All programs")}</Link><h1>{p.name[lang]}</h1><p>{p.description[lang]}</p><Link className="button button-primary" href="/#contacto">{t("Solicitar información", "Request information")}<Icon name="arrow" /></Link></div><div className="program-detail-photo"><Image src={p.image} fill priority sizes="(max-width: 760px) 100vw, 50vw" alt={p.name[lang]} /></div></section><section className="section-shell program-topics"><h2>{t("Un recorrido\npor descubrir.", "A learning journey\nto discover.")}</h2><div><p>{t("Áreas ilustrativas de aprendizaje. El plan de estudios, la duración, modalidad y los precios definitivos aún no están definidos.", "Illustrative learning areas. The final curriculum, duration, study format and fees have not yet been defined.")}</p><ul>{p.topics[lang].map(topic => <li key={topic}><Icon name="check" />{topic}</li>)}</ul></div></section></main><PublicFooter /></>;
+  return <><PublicHeader /><main id="main"><section className="program-detail-hero"><div><Link className="text-link" href="/#programas">{t("Todos los programas", "All programs")}</Link><h1>{p.name[lang]}</h1><p>{p.description[lang]}</p><Link className="button button-primary" href={`/?programa=${p.slug}#contacto`}>{t("Solicitar información", "Request information")}<Icon name="arrow" /></Link></div><div className="program-detail-photo"><Image src={p.image} fill priority sizes="(max-width: 760px) 100vw, 50vw" alt={p.name[lang]} /></div></section><section className="section-shell program-topics"><h2>{t("Un recorrido\npor descubrir.", "A learning journey\nto discover.")}</h2><div><p>{t("Áreas ilustrativas de aprendizaje. El plan de estudios, la duración, modalidad y los precios definitivos aún no están definidos.", "Illustrative learning areas. The final curriculum, duration, study format and fees have not yet been defined.")}</p><ul>{p.topics[lang].map(topic => <li key={topic}><Icon name="check" />{topic}</li>)}</ul></div></section></main><PublicFooter /></>;
 }

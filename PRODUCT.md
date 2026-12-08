@@ -129,7 +129,7 @@ La implementación conserva las operaciones privilegiadas ya protegidas (cuentas
 
 ### Decisiones abiertas
 
-- Porcentajes concretos por materia y reglas de cambio del esquema de evaluación; precisión de notas individuales y fórmula detallada del promedio provisional, con su cobertura y manejo de categorías aún vacías. Las reglas de redondeo final y conversión de no entregadas a cero al cierre ya están confirmadas.
+- Porcentajes concretos por materia, reglas de cambio del esquema de evaluación y límite de precisión de captura de notas individuales. El promedio provisional fue aprobado el 8 de diciembre de 2026: media de las actividades calificadas por categoría, pesos renormalizados entre categorías con notas y pendientes separados, sin ceros anticipados. Las reglas de redondeo final y conversión de no entregadas a cero al cierre se conservan.
 - Detalles de las autorizaciones de reemplazo de entregas: alcance y caducidad del permiso, revisión de una nota previa y comportamiento al cerrar un período.
 - Nombres y contenidos concretos de las cuatro materias y los seis grupos, fechas del período de prueba y contenido institucional ficticio. Las 47 cuentas y sus asignaciones iniciales se conservan. El catálogo se amplió a cinco programas por petición posterior.
 - Límites internos y compatibilidad del servicio gratuito de correo, que solo pueden considerarse verificados después de una prueba real.
@@ -154,7 +154,7 @@ La implementación conserva las operaciones privilegiadas ya protegidas (cuentas
 
 - Encargo completo del usuario leído íntegramente al iniciar el bloque, junto con sus requisitos y decisiones previamente documentados.
 - Los roles de una imagen confirmada por el usuario están transcritos en este documento. No se necesita la imagen temporal para comprender los permisos.
-- La carpeta empezó vacía. Ahora contiene backend académico, administración, almacenamiento, cliente, landing y paneles, con vista previa ficticia independiente. El proyecto de Supabase fue creado por el usuario; las 20 migraciones no se han aplicado a ese servicio. La dirección B+C está confirmada y se concretó en código bajo la delegación posterior. Los resultados parciales no acreditan el conjunto actual; consultar docs/ESTADO.md.
+- La carpeta empezó vacía. Ahora contiene backend académico, administración, almacenamiento, cliente, landing y paneles, con vista previa ficticia independiente. El propietario confirmó las actualizaciones hasta 023 en Supabase; la migración 024 está probada localmente y pendiente de aplicación remota. La muestra y el recorrido textual ya se comprobaron contra el proyecto dedicado; adjuntos y reemplazo fueron confirmados manualmente por el propietario. La dirección B+C está confirmada y se conserva. Consultar docs/ESTADO.md para separar pruebas locales, evidencia remota y pendientes.
 - El prompt original y los archivos exportados de la conversación sirven de referencia histórica. Este PRODUCT.md es la fuente de requisitos mantenida para continuar el desarrollo.
 
 ## Product Principles

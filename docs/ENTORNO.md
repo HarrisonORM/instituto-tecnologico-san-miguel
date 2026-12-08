@@ -1,5 +1,7 @@
 # Revisión del entorno
 
+Actualización del 8 de diciembre de 2026: @playwright/test 1.62.1 está instalado localmente, fijado en package-lock.json. La suite utiliza Edge en modo headless con contextos nuevos, sin perfil personal. Pasaron 23 pruebas de navegador; arranque y comandos en REVISION-INTEGRAL-2026-12-08.md. Las notas anteriores sobre Playwright pendiente son históricas.
+
 Carpeta del proyecto en VS Code: `C:\Programacion\instituto_tecnologico_san_miguel`.
 
 El primer bloque encontró esta carpeta vacía. El segundo deja una base técnica local con herramientas instaladas en el proyecto; no requiere instalar Docker ni herramientas globales.

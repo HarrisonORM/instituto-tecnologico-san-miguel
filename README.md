@@ -2,7 +2,7 @@
 
 Aplicación universitaria ficticia de portafolio, prevista para celular y computador, con una landing pública y áreas protegidas para estudiantes, docentes y personal autorizado.
 
-**Estado:** landing B+C, acceso, cuatro portales y vista previa implementados; 23 migraciones y suites SQL comprobadas localmente. El propietario confirmó administrador, MFA y actualización 023 con rol único. El 7 de diciembre se completaron la carga autorizada de 47 cuentas de muestra, conservando cinco perfiles propios, y un recorrido por la API publicada: actividad, entrega textual, comentario, nota 4.2/5, historial y notificación. Aislamiento entre estudiantes y rechazo de autocalificación comprobados. El 8 de diciembre el propietario confirmó el recorrido manual de adjunto, descarga y reemplazo. El promedio provisional y otras comprobaciones siguen pendientes. Ver [estado actual](docs/ESTADO.md).
+**Estado:** revisión integral local completada el 8 de diciembre de 2026: 98 pruebas Node, seis HTTP, 23 de navegador y seis suites SQL aprobadas; compilación y lint correctos. Hay 24 migraciones locales. La 023 y el rol único fueron confirmados previamente en Supabase; la nueva 024 del promedio provisional todavía requiere aplicación remota y publicación del frontend. Se conservan la carga única de 47 cuentas y el recorrido académico real ya comprobado. Ver [informe de revisión](docs/REVISION-INTEGRAL-2026-12-08.md) y [estado actual](docs/ESTADO.md).
 
 ## Documentos del proyecto
 
@@ -11,6 +11,8 @@ Aplicación universitaria ficticia de portafolio, prevista para celular y comput
 | [Guía de estudio en PDF](docs/guia-proyecto-instituto-san-miguel.pdf) | 45 páginas para segundo semestre: tecnologías, arquitectura, Supabase, código explicado por líneas, glosario y ejercicios. |
 | [PRODUCT.md](PRODUCT.md) | Requisitos actuales y distinción entre acuerdos, propuestas y decisiones abiertas. |
 | [Plan de trabajo](docs/PLAN.md) | Etapas de principio a fin y cómo comprobar que termina cada una. |
+| [Revisión integral](docs/REVISION-INTEGRAL-2026-12-08.md) | Defectos corregidos, pruebas repetibles y límites de integración. |
+| [Promedio provisional](docs/PROMEDIO-PROVISIONAL.md) | Regla aprobada por categorías y activación de 024. |
 | [Estado](docs/ESTADO.md) | Avance actual, comprobaciones y siguiente bloque. |
 | [Entorno](docs/ENTORNO.md) | Herramientas instaladas y verificaciones todavía pendientes. |
 | [Base técnica](docs/BASE-TECNICA.md) | Estructura, comandos, compatibilidad y decisiones de dependencias. |
@@ -38,7 +40,7 @@ Aplicación universitaria ficticia de portafolio, prevista para celular y comput
 
 ## Cómo continuar
 
-La gestión de personas usa directorio, ficha e invitación a todo el ancho, un único rol por persona y permisos académicos independientes. El propietario confirmó la corrección del conflicto antiguo y la instalación de 023; no repetirlas. La muestra ya está cargada y no debe repetirse: [datos y accesos privados](docs/DATOS-DE-DEMOSTRACION.md). El recorrido textual pasó por la API publicada y el propietario confirmó la prueba manual de adjuntos y reemplazo. El siguiente pendiente de implementación es el promedio provisional; quedan además pruebas de privacidad de archivos y cierre. La [guía de gestión de personas](docs/GESTION-PERSONAS.md) conserva los detalles de instalación y operación.
+La gestión de personas usa directorio, ficha e invitación a todo el ancho, un único rol por persona y permisos académicos independientes. El propietario confirmó la corrección del conflicto antiguo y la instalación de 023; no repetirlas. La muestra ya está cargada y no debe repetirse: [datos y accesos privados](docs/DATOS-DE-DEMOSTRACION.md). El recorrido textual pasó por la API publicada y el propietario confirmó la prueba manual de adjuntos y reemplazo. El promedio provisional ya está implementado y probado localmente; falta aplicar 024 y publicar este bloque. Quedan pruebas reales de privacidad de archivos, correo, cierre y restauración. La [guía de gestión de personas](docs/GESTION-PERSONAS.md) conserva los detalles de instalación y operación.
 
 Abre esta carpeta en VS Code y revisa [el estado del proyecto](docs/ESTADO.md), que distingue los comandos configurados de las comprobaciones ya ejecutadas.
 

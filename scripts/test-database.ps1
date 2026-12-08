@@ -39,8 +39,13 @@ try {
     & (Join-Path $bin 'psql.exe') -X -q -v ON_ERROR_STOP=1 -f $bundlePath
     if ($LASTEXITCODE -ne 0) { throw 'Fallo en el instalador completo.' }
     $reapplyLog = Join-Path $cluster 'reapply-denied.log'
-    & (Join-Path $bin 'psql.exe') -X -q -v ON_ERROR_STOP=1 -f $bundlePath *> $reapplyLog
-    if ($LASTEXITCODE -eq 0 -or -not ([IO.File]::ReadAllText($reapplyLog).Contains('public ya contiene tablas'))) {
+    $savedErrorPreference = $ErrorActionPreference
+    try {
+      $ErrorActionPreference = 'Continue'
+      & (Join-Path $bin 'psql.exe') -X -q -v ON_ERROR_STOP=1 -f $bundlePath *> $reapplyLog
+      $reapplyExit = $LASTEXITCODE
+    } finally { $ErrorActionPreference = $savedErrorPreference }
+    if ($reapplyExit -eq 0 -or -not ([IO.File]::ReadAllText($reapplyLog).Contains('public ya contiene tablas'))) {
       throw 'El instalador no rechazó la repetición como se esperaba.'
     }
     Write-Output 'Correcto: el instalador rechaza una segunda ejecución sin borrar tablas.'
@@ -50,8 +55,13 @@ try {
         & (Join-Path $bin 'psql.exe') -X -q -v ON_ERROR_STOP=1 -f (Join-Path $root 'supabase/tests/single_role_upgrade_setup.sql')
         if ($LASTEXITCODE -ne 0) { throw 'Falló la preparación del conflicto local.' }
         $upgradeLog = Join-Path $cluster 'duplicate-role-denied.log'
-        & (Join-Path $bin 'psql.exe') -X -q -v ON_ERROR_STOP=1 -f $migration.FullName *> $upgradeLog
-        if ($LASTEXITCODE -eq 0 -or -not ([IO.File]::ReadAllText($upgradeLog).Contains('Hay cuentas con más de un rol'))) { throw '023 no rechazó el conflicto previo.' }
+        $savedErrorPreference = $ErrorActionPreference
+        try {
+          $ErrorActionPreference = 'Continue'
+          & (Join-Path $bin 'psql.exe') -X -q -v ON_ERROR_STOP=1 -f $migration.FullName *> $upgradeLog
+          $upgradeExit = $LASTEXITCODE
+        } finally { $ErrorActionPreference = $savedErrorPreference }
+        if ($upgradeExit -eq 0 -or -not ([IO.File]::ReadAllText($upgradeLog).Contains('Hay cuentas con'))) { throw '023 no rechazó el conflicto previo.' }
         & (Join-Path $bin 'psql.exe') -X -q -v ON_ERROR_STOP=1 -f (Join-Path $root 'supabase/tests/single_role_upgrade_resolve.sql')
         if ($LASTEXITCODE -ne 0) { throw 'Falló la resolución explícita del conflicto local.' }
         Write-Output 'Correcto: 023 rechaza duplicados sin escoger un rol ni aplicar parcialmente.'
@@ -65,7 +75,7 @@ try {
       if ($LASTEXITCODE -ne 0) { throw 'Falló la limpieza de la identidad sintética de actualización.' }
     }
   }
-  foreach ($suite in @('security.sql','academic.sql','contextual_mfa.sql','people_permissions.sql','single_account_role.sql')) {
+  foreach ($suite in @('security.sql','academic.sql','contextual_mfa.sql','people_permissions.sql','single_account_role.sql','provisional_result.sql')) {
     Write-Output ('Escenarios locales: ' + $suite)
     & (Join-Path $bin 'psql.exe') -X -q -v ON_ERROR_STOP=1 -f (Join-Path $root ('supabase/tests/' + $suite))
     if ($LASTEXITCODE -ne 0) { throw ('Falló la comprobación ' + $suite) }

@@ -1,5 +1,15 @@
 # Estado y siguiente paso
 
+## Revisión integral local completada (8 de diciembre de 2026)
+
+El propietario autorizó usar un navegador aislado y aprobó el promedio provisional de actividades calificadas por categoría, con pesos renormalizados entre categorías con notas y pendientes separados. Se completó la revisión del código y los recorridos principales, conservando roles, MFA, RLS, historial y dirección B+C. Inventario final: 25 enlaces, 73 botones, 30 formularios, 44 llamadas de acciones y 19 archivos de rutas/páginas; sin controles inertes detectados.
+
+Se corrigieron entrega de documento sin texto, recibos reutilizados después del éxito, truncamiento de listas a cien filas, renovación de sesión en archivos, esquema de evaluación no precargado o leído con error, contexto del programa de contacto, desbordamiento móvil de tablas, fechas de eventos, precisión de notas, notificaciones de muestra, duplicación del motivo de nota y la acción inválida de retirar períodos. La migración 024 implementa el promedio aprobado sin cambiar notas ni cierre final.
+
+Verificación final: lint, compilación optimizada y TypeScript correctos; 98 pruebas Node, seis HTTP locales y 23 de Playwright aprobadas. El barrido incluye 82 vistas en 390 y 1440 píxeles. PostgreSQL aislado pasó 24 migraciones y seis suites, tanto con instalador completo como con comprobación del conflicto de actualización 023. El detector Impeccable terminó con cero hallazgos principales y 66 avisos históricos de valores CSS respecto de DESIGN.md. Revisión visual acotada de escritorio y celular realizada sin cambiar el sistema visual.
+
+No se escribieron datos remotos, enviaron correos, repitió la semilla, hicieron copias privadas, push ni despliegue. Los casos positivos de Auth/MFA/API del navegador usan transporte controlado, no prueban integraciones reales. Informe y comandos reproducibles en REVISION-INTEGRAL-2026-12-08.md; fórmula y activación en PROMEDIO-PROVISIONAL.md. Siguiente paso concreto: aplicar únicamente 024 y publicar este bloque bajo autorización separada; luego comprobar correo, archivos ajenos, cierre, segundo administrador y restauración/PWA según el alcance del informe.
+
 ## Prueba manual de adjuntos y reemplazo confirmada (8 de diciembre de 2026)
 
 Tras indicar que había terminado la publicación, el propietario recibió el recorrido manual: entrar como estudiante 01, adjuntar un PDF en una tarea sin entregar, confirmar, descargar como docente 41, autorizar un reemplazo y verificar la nueva versión como estudiante; también comprobar la retirada del campo adicional de comentario en inglés. Respondió «ya quedo». Se registra como confirmación del propietario de ese recorrido, sin inventar identificadores, nombres de archivo o capturas.

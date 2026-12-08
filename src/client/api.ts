@@ -31,6 +31,7 @@ export class InstituteClient {
     const generation = this.generation;
     const response = await fetch(path, {
       method, credentials: "omit", cache: "no-store", redirect: "error",
+      signal: AbortSignal.timeout(30000),
       headers: { "Content-Type": "application/json", ...(authenticated && this.tokens ? { Authorization: `Bearer ${this.tokens.access_token}` } : {}), ...extraHeaders },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
@@ -88,6 +89,19 @@ export class InstituteClient {
     for(const [key,value] of Object.entries(query)) if(value!==undefined)params.set(key,String(value));
     return this.send<T[]>(`/api/backend/${resource}?${params}`,"GET");
   }
+  async listAll<T>(resource: string,query: PaginatedQuery = {}) {
+    const generation = this.generation;
+    const rows: T[] = [];
+    for (let offset = 0; offset <= 1000000; offset += 100) {
+      if (generation !== this.generation) throw new ClientApiError(401,"La sesión ha cambiado");
+      const page = await this.list<T>(resource,{...query,limit:100,offset});
+      if (generation !== this.generation) throw new ClientApiError(401,"La sesión ha cambiado");
+      if (!Array.isArray(page)) throw new ClientApiError(503,"La lista no pudo cargarse");
+      rows.push(...page);
+      if (page.length < 100) return rows;
+    }
+    throw new ClientApiError(400,"Demasiados registros para cargar; reduce el alcance de la consulta");
+  }
   async command<T>(operation: string,parameters: Record<string,unknown>,idempotencyKey?: string,context?: SensitiveContext) {
     if(!/^[a-z_]+$/.test(operation)) throw new ClientApiError(400,"Operación no válida");
     if (needsVerification(operation, parameters)) await this.verifyBefore(operation, context, String(parameters.p_state ?? parameters.p_kind ?? ""));
@@ -127,17 +141,30 @@ export class InstituteClient {
     const base=process.env.NEXT_PUBLIC_SUPABASE_URL; const key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
     if(!base || !key)throw new ClientApiError(503,"Almacenamiento pendiente de configurar");
     if(!/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(base))throw new ClientApiError(503,"Destino de almacenamiento no válido");
-    const response=await fetch(`${base}/storage/v1/object/evidence/${path.split("/").map(encodeURIComponent).join("/")}`,{
-      method:"POST",credentials:"omit",redirect:"error",headers:{apikey:key,Authorization:`Bearer ${this.tokens.access_token}`,"Content-Type":file.type,"x-upsert":"false"},body:file,
-    });
-    if(!response.ok)throw new ClientApiError(response.status,"No se pudo completar la carga; conservar la reserva para conciliarla");
+    const generation=this.generation;
+    for(let attempt=0;attempt<2;attempt++) {
+      if(generation!==this.generation||!this.tokens)throw new ClientApiError(401,"La sesión ha cambiado");
+      const response=await fetch(`${base}/storage/v1/object/evidence/${path.split("/").map(encodeURIComponent).join("/")}`,{
+        method:"POST",credentials:"omit",redirect:"error",signal:AbortSignal.timeout(30000),headers:{apikey:key,Authorization:`Bearer ${this.tokens.access_token}`,"Content-Type":file.type,"x-upsert":"false"},body:file,
+      });
+      if(response.status===401&&attempt===0&&generation===this.generation&&this.tokens.refresh_token){await response.body?.cancel();await this.refresh();continue;}
+      if(!response.ok)throw new ClientApiError(response.status,"No se pudo completar la carga; conservar la reserva para conciliarla");
+      if(generation!==this.generation)throw new ClientApiError(401,"La sesión ha cambiado");
+      return;
+    }
+    throw new ClientApiError(401,"Inicia sesión para subir el archivo");
   }
   async download(id: string) {
     const generation=this.generation;
-    const response=await fetch(`/api/files/${encodeURIComponent(id)}`,{credentials:"omit",cache:"no-store",redirect:"error",headers:this.tokens?{Authorization:`Bearer ${this.tokens.access_token}`}:{}});
-    if(!response.ok)throw new ClientApiError(response.status,"Archivo no disponible");
-    const blob=await response.blob();
-    if(generation!==this.generation)throw new ClientApiError(401,"La sesión ha cambiado");
-    return blob;
+    for(let attempt=0;attempt<2;attempt++) {
+      if(generation!==this.generation)throw new ClientApiError(401,"La sesión ha cambiado");
+      const response=await fetch(`/api/files/${encodeURIComponent(id)}`,{credentials:"omit",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(30000),headers:this.tokens?{Authorization:`Bearer ${this.tokens.access_token}`}:{}});
+      if(response.status===401&&attempt===0&&this.tokens?.refresh_token&&generation===this.generation){await response.body?.cancel();await this.refresh();continue;}
+      if(!response.ok)throw new ClientApiError(response.status,"Archivo no disponible");
+      const blob=await response.blob();
+      if(generation!==this.generation)throw new ClientApiError(401,"La sesión ha cambiado");
+      return blob;
+    }
+    throw new ClientApiError(401,"Inicia sesión para descargar el archivo");
   }
 }
