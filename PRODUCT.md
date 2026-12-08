@@ -44,7 +44,7 @@ Desarrollar una aplicación universitaria fullstack, utilizable desde celular y 
 - El usuario ha usado React o desarrollado un backend, pero necesita explicaciones detalladas y pasos pequeños para seguir el proyecto.
 - Cada bloque de trabajo debe indicar objetivo, explicación, pasos concretos, resultado esperado, comprobación y punto de guardado.
 - Preferencia actualizada para el historial: commits con título claro y una explicación breve de cambios y comprobaciones en español, conforme a AGENTS.md.
-- Orden actualizado: después de adelantar backend y frontend, el usuario autorizó expresamente retomar la validación local. No incluye escrituras en Supabase, correo ni despliegue. La dirección B+C ya está elegida; los resultados y el siguiente paso están en docs/ESTADO.md.
+- Orden actualizado: después de adelantar backend y frontend, el usuario autorizó expresamente retomar la validación local. El 7 de diciembre autorizó además la carga controlada de las 47 cuentas de demostración y sus datos, conservando los cinco perfiles propios y sin correos; se completó y comprobó. Esto no autoriza cualquier escritura, borrado, correo o despliegue. La dirección B+C ya está elegida; los resultados y el siguiente paso están en docs/ESTADO.md.
 - Este archivo es la fuente actual de requisitos. docs/PLAN.md contiene las etapas; docs/ESTADO.md registra el avance y docs/ENTORNO.md contiene las comprobaciones del entorno. No crear copias alternativas de los requisitos.
 - El estudiante entrega evidencias y consulta resultados; el docente trabaja con varios grupos y necesita revisar tanto por tarea como por estudiante.
 - El sistema administra identidades y estados de cuenta; el personal académico administra la estructura institucional según permisos explícitos.

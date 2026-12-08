@@ -2,7 +2,7 @@
 
 Aplicación universitaria ficticia de portafolio, prevista para celular y computador, con una landing pública y áreas protegidas para estudiantes, docentes y personal autorizado.
 
-**Estado:** landing B+C, acceso, cuatro portales y vista previa implementados; 23 migraciones y suites SQL comprobadas localmente. El propietario confirmó administrador, MFA y actualización 023 con rol único. La comprobación remota de la muestra terminó correctamente: 47 cuentas adicionales pendientes de crear y cinco perfiles propios conservados, sin carga. La integración académica real sigue pendiente. Ver [estado actual](docs/ESTADO.md).
+**Estado:** landing B+C, acceso, cuatro portales y vista previa implementados; 23 migraciones y suites SQL comprobadas localmente. El propietario confirmó administrador, MFA y actualización 023 con rol único. El 7 de diciembre autorizó y se completó la carga de las 47 cuentas de muestra: 52 perfiles totales, con cinco propios conservados. Se comprobaron credenciales y lecturas RLS acotadas de estudiante/docente; el recorrido académico completo por la web sigue pendiente. Ver [estado actual](docs/ESTADO.md).
 
 ## Documentos del proyecto
 
@@ -38,7 +38,7 @@ Aplicación universitaria ficticia de portafolio, prevista para celular y comput
 
 ## Cómo continuar
 
-La gestión de personas usa directorio, ficha e invitación a todo el ancho, un único rol por persona y permisos académicos independientes. El propietario confirmó la corrección del conflicto antiguo y la instalación de 023; no repetirlas. El siguiente bloque pendiente es revisar y autorizar la carga controlada de la muestra: [preparación de datos](docs/DATOS-DE-DEMOSTRACION.md). La [guía de gestión de personas](docs/GESTION-PERSONAS.md) conserva los detalles de instalación y operación.
+La gestión de personas usa directorio, ficha e invitación a todo el ancho, un único rol por persona y permisos académicos independientes. El propietario confirmó la corrección del conflicto antiguo y la instalación de 023; no repetirlas. La muestra ya está cargada y no debe repetirse: [datos y accesos privados](docs/DATOS-DE-DEMOSTRACION.md). El siguiente bloque es el recorrido académico por la web con docente y estudiante controlados. La [guía de gestión de personas](docs/GESTION-PERSONAS.md) conserva los detalles de instalación y operación.
 
 Abre esta carpeta en VS Code y revisa [el estado del proyecto](docs/ESTADO.md), que distingue los comandos configurados de las comprobaciones ya ejecutadas.
 

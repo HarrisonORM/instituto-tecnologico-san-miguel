@@ -1,6 +1,8 @@
 # Guía del agente
 
-Autorización actual (7 de noviembre de 2026): el usuario respondió «si» a retomar las pruebas locales para corregir y completar el proyecto, sin modificar Supabase ni enviar correos. Quedan autorizados lint, tipos, compilación, recorridos locales y migraciones/permisos en una base aislada. El despliegue y las escrituras remotas siguen fuera de este bloque.
+Autorización del 7 de diciembre de 2026: el propietario aprobó expresamente cargar las 47 cuentas de demostración y sus datos académicos en el proyecto dedicado, conservando los cinco perfiles propios y sin enviar correos. Este permiso sustituye la prohibición de semilla remota del bloque local anterior únicamente para esa carga controlada y su comprobación. No autoriza migraciones nuevas, borrados, copias privadas, push ni despliegue. Ante una carga parcial, conservar el estado y revisar antes de cualquier reparación o repetición.
+
+Autorización histórica del bloque local (7 de noviembre de 2026): el usuario respondió «si» a retomar las pruebas locales para corregir y completar el proyecto, sin modificar Supabase ni enviar correos. Quedaron autorizados lint, tipos, compilación, recorridos locales y migraciones/permisos en una base aislada. La excepción posterior para la carga controlada está indicada arriba; no se amplía a cualquier escritura remota.
 
 Proyecto: Instituto Tecnológico de San Miguel, demostración universitaria fullstack con datos ficticios y presupuesto adicional de cero.
 
