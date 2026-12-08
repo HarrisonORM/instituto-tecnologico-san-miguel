@@ -1,5 +1,13 @@
 # Estado y siguiente paso
 
+## Recorrido académico preparado, pendiente de autorización (7 de diciembre de 2026)
+
+Se preparó un guion local para comprobar la API publicada con el docente persona-41 y el estudiante persona-01: una actividad dirigida solo a ese estudiante, entrega textual, comentario, nota ilustrativa de 4.2/5, historial y notificación interna. Incluye controles de aislamiento de otro estudiante y rechazo del intento de calificarse, claves de idempotencia y cierre de las sesiones de prueba. El guion usa sesiones de esas cuentas; no utiliza la clave administrativa para sus operaciones académicas.
+
+La ejecución fue rechazada por la revisión automática antes de iniciar el proceso: consideró insuficiente «sigamos» como autorización de estas escrituras persistentes remotas. No se ejecutó el recorrido ni existe su archivo de estado; no se observó ningún resultado académico nuevo. Se comprobó únicamente la sintaxis del guion con node --check y el formato documental con git diff --check. No reintentar hasta recibir autorización explícita ni repetir la carga de muestra.
+
+El control automatizado de navegador no está disponible y el acceso a la ventana personal de Edge también fue rechazado. El propietario eligió hacer manualmente la revisión visual. Después de autorizar y ejecutar la prueba por API, se facilitarán los pasos y resultados concretos para revisarlos en pantalla; la comprobación visual seguirá pendiente hasta su confirmación. No incluye correos, archivos, borrados, roles, cierre de períodos, migraciones, push ni despliegue.
+
 ## Muestra cargada y acceso básico comprobado (7 de diciembre de 2026)
 
 El propietario confirmó Active/Healthy tras reanudar el proyecto; DNS local y público volvieron a resolver. seed:check terminó correctamente antes de cargar: 47 altas Auth y perfiles pendientes, cinco perfiles propios conservados. El propietario autorizó expresamente la carga de las 47 cuentas y sus datos académicos sin correos. Se ejecutó una sola vez, con el destino fijado al proyecto dedicado y banderas de escritura habilitadas solo en el proceso. La clave maestra aleatoria se guardó sin mostrarla en work/seed-private.env, excluido de Git; el mapa operativo quedó en work/seed-map.json. No se cambiaron las contraseñas propias ni la configuración permanente de las banderas.
