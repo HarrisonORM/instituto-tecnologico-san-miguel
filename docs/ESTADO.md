@@ -1,5 +1,13 @@
 # Estado y siguiente paso
 
+## Prueba manual de adjuntos y reemplazo confirmada (8 de diciembre de 2026)
+
+Tras indicar que había terminado la publicación, el propietario recibió el recorrido manual: entrar como estudiante 01, adjuntar un PDF en una tarea sin entregar, confirmar, descargar como docente 41, autorizar un reemplazo y verificar la nueva versión como estudiante; también comprobar la retirada del campo adicional de comentario en inglés. Respondió «ya quedo». Se registra como confirmación del propietario de ese recorrido, sin inventar identificadores, nombres de archivo o capturas.
+
+No es una comprobación independiente del agente: en este bloque no se accedió al navegador, Supabase ni al contenido del documento. Siguen pendientes las denegaciones de descarga por API/Storage para otro estudiante, la comprobación específica del historial de archivos y los escenarios de cierre. No repetir la semilla ni el guion académico para resolver esas pruebas. Los resultados locales y por API del 7 de diciembre siguen conservando su alcance original.
+
+El siguiente pendiente de implementación es el promedio provisional real: my_subject_result continúa devolviendo null/pending_academic_policy. Antes de implementarlo hay que confirmar cómo tratar categorías sin notas; las reglas ya acordadas de redondeo final y ceros al cierre se conservan. Este bloque solo registra la confirmación y actualiza el plan: revisión documental y git diff --check, sin nuevas pruebas de aplicación, migraciones, escrituras remotas, push o despliegue.
+
 ## Adjuntos visibles y comentario único preparados (7 de diciembre de 2026)
 
 El propietario informó que no veía cómo anexar documentos y pidió retirar la opción de comentario en inglés. El selector ya existía, pero solo se mostraba en una entrega nueva o con reemplazo autorizado. La actividad del recorrido anterior ya tenía una versión confirmada y nota 4.2; no se autorizó automáticamente otra entrega ni se modificaron sus datos.
