@@ -1,5 +1,11 @@
 # Estado y siguiente paso
 
+## Listado privado de accesos entregado (7 de diciembre de 2026)
+
+El propietario solicitó expresamente un Excel o PDF con los nombres, correos, contraseñas y roles de las cuentas creadas. Se generó un Excel privado fuera del repositorio con las 47 cuentas de demostración, filtros por columna y encabezado inmovilizado. Recoge los datos y contraseñas iniciales de la carga; los cambios posteriores no se reflejan. Excluye los cinco perfiles propios conservados y la clave maestra de la muestra.
+
+Se verificaron los 47 registros del XLSX guardado contra las fuentes locales y se recalcularon sus contraseñas independientemente para compararlas sin imprimirlas. Nombres, roles, correos y contraseñas coinciden; filtros y panel inmovilizado presentes. La revisión visual de cabecera y personal utilizó vistas con contraseñas ocultas. No se accedió a servicios remotos ni se cambiaron credenciales. El archivo y los auxiliares privados permanecen fuera de Git; este commit solo registra la entrega. La revisión visual del campus por el propietario sigue pendiente.
+
 ## Recorrido académico comprobado por API publicada (7 de diciembre de 2026)
 
 Después del rechazo inicial de la revisión automática, el propietario respondió «autorizo» al alcance concreto: una actividad, entrega textual, comentario y nota ilustrativa de 4.2/5 con historial y notificaciones internas, usando solo cuentas de demostración y conservando los datos existentes. El guion se ejecutó una sola vez y terminó con código 0 contra https://instituto-tecnologico-san-miguel.vercel.app, mediante /api/auth/login, /api/me y /api/backend. Las operaciones académicas usaron las sesiones del docente persona-41 y el estudiante persona-01, sin clave administrativa.
