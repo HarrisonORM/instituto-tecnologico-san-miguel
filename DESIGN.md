@@ -254,3 +254,12 @@ supabase/templates/invite.html extiende la identidad esmeralda (#48b292 / acció
 - **Don't** convertir tamaños incidentales de texto auxiliar o un defecto observado en una regla para nuevas superficies.
 
 No canonizado ni reparado en esta pasada: los textos auxiliares de 9–11px presentes en algunas vistas son excepciones de densidad del código, no un mínimo recomendado de legibilidad. El detector de movimiento registra deriva previa (45 avisos de tamaños, 4 de colores y 2 de radios); este refinamiento conserva la paleta, la rampa tipográfica y las formas existentes sin ampliar tokens para absorber esos avisos. La extensión actual no recibe aquí un veredicto de entrega ni validación de integraciones reales.
+
+
+## Refinamiento sutil del 9 de diciembre de 2026
+
+Por petición del propietario se conserva la composición B+C, la paleta, Manrope, tamaños de letra, contenido y disposición. Se afina el acabado compartido desde globals.css: botones principales con sombra de 0 2px 6px (#103c2614 en claro y #0003 en oscuro), estado pulsado sin desplazamiento residual y controles deshabilitados sin reacción hover. El menú mantiene la superficie activa al pasar el puntero y utiliza esa misma sombra leve.
+
+Los campos interpolan el borde con color-mix entre line (65 %) y action (35 %) al pasar el puntero; el foco conserva el contorno accesible de tres píxeles y añade borde de acción. La cabecera de tabla mezcla mint (70 %) y surface (30 %); las filas con acciones tienen un fondo de interacción discreto. La bienvenida, las fotografías interiores y el selector de vistas de muestra reutilizan el radio de panel de 9px. La portada fotográfica y sus diagonales se conservan. El margen inferior del encabezado del portal pasa de 32px a la separación de 35px ya documentada.
+
+Las transiciones de borde y fondo también se anulan con movimiento reducido, incluida la preferencia del sistema. La revisión local abarcó ocho capturas en 390, 768 y 1440px, claro/oscuro, sin desbordamiento ni errores JavaScript. Los pares de acción medidos conservan contraste 6.36:1 en claro y 7.61:1 en oscuro; no es certificación global WCAG. Pasaron 23 pruebas de navegador y 13 de preferencias de movimiento, además de compilación y lint. El detector único mantiene cero hallazgos principales y 66 avisos históricos: no se reparan ni se canonizan otros valores.

@@ -139,6 +139,8 @@ La implementación conserva las operaciones privilegiadas ya protegidas (cuentas
 
 ## Brand Commitments
 
+- Refinamiento visual solicitado el 9 de diciembre de 2026: dar un aspecto más moderno mediante cambios sutiles. Conservar B+C, esmeralda, Manrope, estructura, contenidos y recorridos; ajustar acabados y estados de controles sin rediseño.
+
 - Nombre confirmado: Instituto Tecnológico de San Miguel.
 - El proyecto utiliza una institución y datos ficticios. Por petición expresa del usuario del 7 de noviembre de 2026, la presentación pública y el acceso no llevan avisos de «institución ficticia» o «proyecto de portafolio». La privacidad distingue las cuentas de ejemplo del acceso institucional, sin llamar ficticia a la institución. La vista previa sigue identificada como tal. No inventar acreditaciones, testimonios, fechas, precios o resultados reales.
 - El nombre se ha decidido; la identidad visual se creará durante el proyecto.

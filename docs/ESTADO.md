@@ -1,5 +1,13 @@
 # Estado y siguiente paso
 
+## Acabado visual sutil completado (9 de diciembre de 2026)
+
+El propietario pidió un toque más moderno con cambios sutiles. Se conservaron B+C, esmeralda, Manrope, portada y estructura; se afinaron botones, campos, cabeceras de tabla, navegación activa, fotografías interiores y bienvenida. Solo cambió CSS de la aplicación: no se alteraron funciones, datos ni permisos. Se documentaron las nuevas sombras y transiciones en DESIGN.md y su sidecar, conservando los registros históricos restantes.
+
+Comprobaciones: lint y compilación con TypeScript correctos; 23 pruebas de navegador aprobadas, incluido el barrido de 82 vistas, y 13 de preferencias de movimiento aprobadas. Revisión visual en ocho capturas de 390, 768 y 1440px, claro y oscuro, sin desbordamientos ni errores JavaScript. Pares de acción con contraste 6.36:1 y 7.61:1. Transiciones de campos observadas en 0s con movimiento reducido. Detector único: cero hallazgos principales y 66 avisos históricos. Evidencia local en work/visual-polish, excluida de Git. No se añadieron dependencias ni imágenes nuevas.
+
+El cambio queda local, pendiente de publicación junto con el bloque anterior. La migración 024 y las integraciones pendientes conservan su estado; este refinamiento no requiere otra actualización SQL.
+
 ## Revisión integral local completada (8 de diciembre de 2026)
 
 El propietario autorizó usar un navegador aislado y aprobó el promedio provisional de actividades calificadas por categoría, con pesos renormalizados entre categorías con notas y pendientes separados. Se completó la revisión del código y los recorridos principales, conservando roles, MFA, RLS, historial y dirección B+C. Inventario final: 25 enlaces, 73 botones, 30 formularios, 44 llamadas de acciones y 19 archivos de rutas/páginas; sin controles inertes detectados.
